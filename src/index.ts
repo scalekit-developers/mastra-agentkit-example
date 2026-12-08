@@ -23,7 +23,7 @@ const CONNECTION = process.env.CONNECTION_NAME || 'gmail';
 // Never hard-code credentials — they would be exposed in source control.
 // Pull them from environment variables at runtime.
 const scalekit = new ScalekitClient(
-  process.env.SCALEKIT_ENV_URL!,
+  process.env.SCALEKIT_ENVIRONMENT_URL!,
   process.env.SCALEKIT_CLIENT_ID!,
   process.env.SCALEKIT_CLIENT_SECRET!,
 );
@@ -84,11 +84,11 @@ for (const tool of scalekitTools) {
     id: toolName,
     description,
     inputSchema,
-    execute: async ({ context }) => {
+    execute: async (inputData) => {
       const result = await scalekit.tools.executeTool({
         toolName,
         identifier: IDENTIFIER,
-        params: context as Record<string, unknown>,
+        params: inputData as Record<string, unknown>,
       });
       return result;
     },
@@ -100,6 +100,7 @@ console.log(`Created ${Object.keys(mastraTools).length} Mastra tools.`);
 // --- Step 4: Build the agent -------------------------------------------------
 
 const agent = new Agent({
+  id: 'gmail-assistant',
   name: 'gmail-assistant',
   instructions: `You are a helpful Gmail assistant. You can read, search, and manage emails for the user. Use the available tools to fulfill requests. Always confirm what you did after completing an action.`,
   model: openai('gpt-4o'),

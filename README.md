@@ -1,6 +1,6 @@
-# Mastra + Scalekit AgentKit
+# Mastra + Scalekit
 
-A Mastra agent that reads Gmail using [Scalekit AgentKit](https://docs.scalekit.com/agentkit/overview/) for OAuth-managed tool access. Discovers tools dynamically from Scalekit and wraps them as native Mastra tools.
+A Mastra agent that reads Gmail using [AgentKit](https://docs.scalekit.com/agentkit/overview/) for OAuth-managed tool access. Discovers tools dynamically from Scalekit and wraps them as native Mastra tools.
 
 Scalekit provides auth and actions on behalf of users, with 600+ connectors and 35,000+ tools.
 

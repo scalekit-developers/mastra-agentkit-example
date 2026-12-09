@@ -1,5 +1,5 @@
 /**
- * Mastra agent with Scalekit AgentKit tools.
+ * Mastra agent with Scalekit tools.
  *
  * Discovers Gmail tools from Scalekit, wraps them as Mastra tools,
  * and runs a Gmail assistant agent.
